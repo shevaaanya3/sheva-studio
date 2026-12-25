@@ -30,7 +30,6 @@ export default async function Home() {
           <Link
             className="cover-stage"
             href={projectUrl(cover)}
-            aria-label={"Open " + cover.title}
           >
             <div className="graph-paper" aria-hidden="true" />
             <figure className="print">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { projectUrl, type Project } from "@/lib/model";
+import type { Project } from "@/lib/model";
+import { projectUrl } from "@/lib/project-url";
 import { Arrow } from "./icons";
 export function Art({
   project,
@@ -17,6 +18,7 @@ export function Art({
       height={800}
       sizes="(max-width: 700px) 95vw, 55vw"
       priority={priority}
+      fetchPriority={priority ? "high" : undefined}
       unoptimized={project.cover.startsWith("/media/")}
       className="art"
     />

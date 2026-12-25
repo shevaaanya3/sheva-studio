@@ -64,6 +64,27 @@ try {
       .from("projects")
       .insert({ ...draft, slug: slug + "-denied" });
     assert.equal(write.error?.code, "42501");
+    const objectKey = randomUUID() + ".png";
+    const denied = await reader.storage
+      .from("portfolio")
+      .upload(objectKey, Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), {
+        contentType: "image/png",
+      });
+    if (!denied.error)
+      await admin.storage.from("portfolio").remove([objectKey]);
+    assert.ok(
+      denied.error,
+      "Public and ordinary accounts cannot upload objects",
+    );
+    const deletion = await reader
+      .from("projects")
+      .delete()
+      .eq("id", projectId)
+      .select("id");
+    assert.ok(
+      deletion.error?.code === "42501" ||
+        (!deletion.error && deletion.data.length === 0),
+    );
     const update = await reader
       .from("projects")
       .update({ state: "published" })

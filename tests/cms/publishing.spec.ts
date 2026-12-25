@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { spawn } from "node:child_process";
 
 test("an editor can publish a project, its cover, and a downloadable CV", async ({
   page,
@@ -70,6 +71,17 @@ test("an editor can publish a project, its cover, and a downloadable CV", async 
       page.getByText("Category updated.", { exact: true }),
     ).toBeVisible();
     await tab("Media");
+    await page
+      .getByLabel(/Upload image or CV/)
+      .setInputFiles({
+        name: "invalid.png",
+        mimeType: "image/png",
+        buffer: Buffer.from("invalid image"),
+      });
+    await page.getByRole("button", { name: "Upload", exact: true }).click();
+    await expect(
+      page.getByRole("status").filter({ hasText: "Use a JPEG" }),
+    ).toBeVisible();
     const coverPath =
       await test.step("Upload a cover and verify draft-only access", async () => {
         const path = await upload(slug + ".webp", "image/webp", cover);
@@ -87,8 +99,10 @@ test("an editor can publish a project, its cover, and a downloadable CV", async 
     await test.step("Save a draft and verify public visibility", async () => {
       await tab("Projects");
       await page.getByRole("button", { name: "New project +" }).click();
+      await page.getByRole("button", { name: "Save project" }).click();
+      await expect(page.getByLabel("Title", { exact: true })).toBeFocused();
       await page.getByLabel("Title", { exact: true }).fill(title);
-      await page.getByLabel("URL slug").fill(slug);
+      await page.getByLabel("URL slug").fill("off-form");
       await page.getByLabel("Personal role").fill("Test editor");
       await page.getByLabel("Category", { exact: true }).selectOption(category);
       await page.getByLabel("Cover", { exact: true }).selectOption(coverPath);
@@ -99,6 +113,21 @@ test("an editor can publish a project, its cover, and a downloadable CV", async 
         .fill("This case study verifies the local publishing workflow.");
       await page.getByLabel("Feature on home").check();
       await page.getByRole("button", { name: "Save project" }).click();
+      await expect(
+        page.getByText(/Save failed. Check the unique slug/),
+      ).toBeVisible();
+      await page.getByLabel("URL slug").fill(slug);
+      await page.getByRole("button", { name: "Add section" }).click();
+      await page
+        .getByLabel("Heading", { exact: true })
+        .last()
+        .fill("QA reflection");
+      await page
+        .getByLabel("Body", { exact: true })
+        .last()
+        .fill("First section revision");
+      await page.getByLabel("Display order").fill("0");
+      await page.getByRole("button", { name: "Save project" }).click();
       await expect(projectRow).toContainText("draft");
       expect((await visitor.request.get(detail)).status()).toBe(404);
       expect((await visitor.request.get(coverPath)).status()).toBe(404);
@@ -108,6 +137,10 @@ test("an editor can publish a project, its cover, and a downloadable CV", async 
         .getByRole("button", { name: "Edit", exact: true })
         .click();
       await page.getByLabel("Publication state").selectOption("published");
+      await page
+        .getByLabel("Body", { exact: true })
+        .last()
+        .fill("Edited section revision");
       await page.getByRole("button", { name: "Save project" }).click();
       await expect(projectRow).toContainText("published");
       await reader.goto("/");
@@ -119,9 +152,47 @@ test("an editor can publish a project, its cover, and a downloadable CV", async 
         title,
       );
       await expect(reader.getByAltText("Cobalt camera print")).toBeVisible();
+      await reader.reload();
+      await expect(
+        reader.getByText("Edited section revision", { exact: true }),
+      ).toBeVisible();
+      await expect(reader.getByText(category, { exact: true })).toBeVisible();
       const asset = await visitor.request.get(coverPath);
       expect(asset.status()).toBe(200);
       expect((await asset.body()).equals(cover)).toBe(true);
+      if (process.env.QA_COLD_START === "1") {
+        const server = spawn(
+          process.execPath,
+          [
+            "node_modules/next/dist/bin/next",
+            "start",
+            "--hostname",
+            "127.0.0.1",
+            "--port",
+            "3323",
+          ],
+          { stdio: "ignore", windowsHide: true },
+        );
+        try {
+          await expect
+            .poll(async () => {
+              try {
+                return (
+                  await visitor.request.get("http://127.0.0.1:3323" + detail)
+                ).status();
+              } catch {
+                return 0;
+              }
+            })
+            .toBe(200);
+          await reader.goto("http://127.0.0.1:3323" + detail);
+          await expect(
+            reader.getByText("Edited section revision", { exact: true }),
+          ).toBeVisible();
+        } finally {
+          server.kill();
+        }
+      }
     });
     await test.step("Publish the CV and download the original PDF", async () => {
       await tab("Profile & CV");
@@ -147,6 +218,10 @@ test("an editor can publish a project, its cover, and a downloadable CV", async 
         .getByRole("button", { name: "Edit", exact: true })
         .click();
       await page.getByLabel("Publication state").selectOption("draft");
+      await page.getByLabel("Feature on home").uncheck();
+      await page
+        .getByLabel("Cover", { exact: true })
+        .selectOption("/art/margin.webp");
       await page.getByRole("button", { name: "Save project" }).click();
       await expect(projectRow).toContainText("draft");
       expect((await visitor.request.get(detail)).status()).toBe(404);
@@ -160,6 +235,9 @@ test("an editor can publish a project, its cover, and a downloadable CV", async 
       await expect(
         page.getByText("Profile saved.", { exact: true }),
       ).toBeVisible();
+      const restored = await visitor.request.get("/about/cv", { maxRedirects: 0 });
+      if(previousCV) expect(restored.headers().location).toContain(previousCV);
+      else expect(restored.status()).toBe(404);
     }
     await tab("Projects");
     if (await projectRow.count()) {

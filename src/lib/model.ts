@@ -56,6 +56,4 @@ export function published(projects: Project[]) {
     .filter((p) => p.state === "published")
     .sort((a, b) => a.position - b.position || a.slug.localeCompare(b.slug));
 }
-export function projectUrl(p: Project) {
-  return (p.discipline === "playground" ? "/playground/" : "/work/") + p.slug;
-}
+export { projectUrl } from "./project-url";

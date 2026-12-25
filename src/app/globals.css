@@ -267,8 +267,8 @@ h3 {
   width: 100%;
   height: auto;
   display: block;
-  aspect-ratio: 3/2;
-  object-fit: cover;
+  aspect-ratio: auto;
+  object-fit: contain;
 }
 .print figcaption {
   display: flex;
@@ -453,9 +453,6 @@ h3 {
   overflow: hidden;
   border: 1px solid #0002;
 }
-.project-card .art {
-  aspect-ratio: 1.82;
-}
 .card-meta {
   margin: 15px 0 7px;
   font-size: 10px;
@@ -591,6 +588,9 @@ h3 {
   text-transform: uppercase;
 }
 .detail > .art {
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
   max-height: 660px;
   object-fit: contain;
   background: #ede9de;

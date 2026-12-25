@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getProfile, getProjects } from "@/lib/portfolio";
 import { backend } from "@/lib/config";
 import { projectUrl } from "@/lib/model";
+export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Sample CV",
   robots: { index: false, follow: false },
