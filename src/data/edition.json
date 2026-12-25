@@ -1,0 +1,183 @@
+{
+  "profile": {
+    "name": "Sheva Meazza",
+    "intro": "I’m Sheva Meazza, a multidisciplinary designer connecting visual identity, digital products, and playful experiments.",
+    "bio": "I come to design through informatics and graphic design. I like the shift in perspective between a poster you notice from across the street and a small interface you use every day.",
+    "email": "",
+    "linkedin": "",
+    "cv": ""
+  },
+  "projects": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "slug": "off-form",
+      "title": "Off Form",
+      "discipline": "creative",
+      "category": "Visual identity",
+      "summary": "An identity for an independent art festival that needs to read from across the street.",
+      "role": "Art direction & identity",
+      "cover": "/art/off-form.webp",
+      "alt": "Overlapping orange and cream festival posters with a black spiked form.",
+      "year": 2027,
+      "kind": "Concept study",
+      "featured": true,
+      "position": 1,
+      "state": "published",
+      "sections": [
+        {
+          "heading": "The brief",
+          "body": "Design a festival identity that can travel from a street poster to a pocket programme. The fictional brief asks for one recognisable mark across every size."
+        },
+        {
+          "heading": "Direction",
+          "body": "A stretched wordmark leaves room for an unruly black shape. Two inks keep the print system simple and allow the paper to do some of the work."
+        },
+        {
+          "heading": "Application",
+          "body": "The poster leads with scale. On the programme, the same shape becomes a small locator beside each event."
+        },
+        {
+          "heading": "Reflection",
+          "body": "The narrow lettering works best in short titles. Longer programme listings need a quieter text face."
+        }
+      ],
+      "credits": "Fictional portfolio study. Cover artwork generated for this edition."
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "slug": "leaflet",
+      "title": "Leaflet",
+      "discipline": "product",
+      "category": "Mobile product",
+      "summary": "A pocket field journal for people learning the names of the plants around them.",
+      "role": "Product design",
+      "cover": "/art/leaflet.webp",
+      "alt": "Two phones displaying a botanical field journal on a pale green surface.",
+      "year": 2027,
+      "kind": "Concept prototype",
+      "featured": true,
+      "position": 2,
+      "state": "published",
+      "sections": [
+        {
+          "heading": "The question",
+          "body": "How could someone save a plant sighting before they know its name? This concept starts with a photo and a location."
+        },
+        {
+          "heading": "Design decision",
+          "body": "Separate observations from identified species. A provisional entry stays useful while its name is still unknown."
+        },
+        {
+          "heading": "Prototype",
+          "body": "The capture flow moves from a photo to an optional note. A journal view groups repeat sightings without discarding their dates."
+        },
+        {
+          "heading": "Validation plan",
+          "body": "Ask a first-time gardener to record an unidentified leaf, then find that entry again. Observe hesitation before adding more fields. No participant study has been run."
+        }
+      ],
+      "credits": "Fictional portfolio study. Cover artwork generated for this edition."
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "slug": "margin",
+      "title": "Margin Studies",
+      "discipline": "creative",
+      "category": "Editorial design",
+      "summary": "An independent journal exploring the space between a page’s edge and its story.",
+      "role": "Editorial design",
+      "cover": "/art/margin.webp",
+      "alt": "A stack of pink and burgundy journals lit from the side.",
+      "year": 2027,
+      "kind": "Concept study",
+      "featured": true,
+      "position": 3,
+      "state": "published",
+      "sections": [
+        {
+          "heading": "The brief",
+          "body": "Give a small arts journal a repeatable cover system that changes with each issue."
+        },
+        {
+          "heading": "Art direction",
+          "body": "Folds and cuts in paper became two broad shapes. A serif masthead anchors the more fluid composition."
+        },
+        {
+          "heading": "Execution",
+          "body": "The same grid holds the cover, contents page and opening spread. Generous inner margins leave space for binding."
+        },
+        {
+          "heading": "Next edition",
+          "body": "Test a longer issue title against the narrowest cover variant."
+        }
+      ],
+      "credits": "Fictional portfolio study. Cover artwork generated for this edition."
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "slug": "shelfmark",
+      "title": "Shelfmark",
+      "discipline": "product",
+      "category": "Web application",
+      "summary": "A stockroom companion for the everyday work of an independent bookseller.",
+      "role": "Interaction design",
+      "cover": "/art/shelfmark.webp",
+      "alt": "An inventory table for a bookstore displayed on a desktop monitor.",
+      "year": 2027,
+      "kind": "Concept prototype",
+      "featured": true,
+      "position": 4,
+      "state": "published",
+      "sections": [
+        {
+          "heading": "Problem framing",
+          "body": "A bookseller needs to check a title while speaking to a customer. Looking up stock should take priority over catalog maintenance."
+        },
+        {
+          "heading": "Scope",
+          "body": "The first flow covers search, stock count and shelf location. Supplier ordering sits outside this prototype."
+        },
+        {
+          "heading": "Trade-off",
+          "body": "A dense table makes comparison easier on desktop. A smaller screen needs a title-first list with quantity visible in every row."
+        },
+        {
+          "heading": "Evaluation plan",
+          "body": "Compare lookup time and wrong-title selections on two layouts using the same sample catalogue. Results are pending."
+        }
+      ],
+      "credits": "Fictional portfolio study. Cover artwork generated for this edition."
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "slug": "field-notes",
+      "title": "Field Notes",
+      "discipline": "playground",
+      "category": "Print experiment",
+      "summary": "An experiment in turning the mechanics of a camera into a two-ink print.",
+      "role": "Image making",
+      "cover": "/art/field-notes.webp",
+      "alt": "Cobalt and cream halftone camera print with hand-drawn orbital lines.",
+      "year": 2027,
+      "kind": "Personal exploration",
+      "featured": false,
+      "position": 5,
+      "state": "published",
+      "sections": [
+        {
+          "heading": "Starting point",
+          "body": "A camera is full of circles, dials and hard edges. I used those shapes as the starting point for an imaginary magazine cover."
+        },
+        {
+          "heading": "Print study",
+          "body": "Coarse dots hold the deepest shadows while the blue ground doubles as a second ink. The orbit marks cut across the mechanical grid."
+        },
+        {
+          "heading": "Observation",
+          "body": "The lens stays readable at thumbnail size when its brightest ring remains intact."
+        }
+      ],
+      "credits": "Fictional portfolio study. Cover artwork generated for this edition."
+    }
+  ]
+}
